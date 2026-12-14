@@ -1,4 +1,4 @@
-"""NASA CMAPSS FD001 dataset download, loading, and piecewise RUL target generation."""
+"""NASA CMAPSS dataset download, loading, and piecewise RUL target generation."""
 
 import urllib.request
 from pathlib import Path
@@ -17,15 +17,29 @@ ALL_COLS = INDEX_COLS + SETTING_COLS + SENSOR_COLS
 FD001_FILES = ("train_FD001.txt", "test_FD001.txt", "RUL_FD001.txt")
 
 
-def download_cmapss_fd001(raw_dir: Path, base_url: str = CMAPSS_BASE_URL) -> Path:
-    """Download train_FD001.txt, test_FD001.txt, and RUL_FD001.txt if missing."""
+def subset_filenames(subset: str) -> tuple[str, str, str]:
+    """Return train, test, and RUL filenames for a CMAPSS subset (FD001-FD004)."""
+    return (f"train_{subset}.txt", f"test_{subset}.txt", f"RUL_{subset}.txt")
+
+
+def download_cmapss_subset(
+    raw_dir: Path,
+    subset: str = "FD001",
+    base_url: str = CMAPSS_BASE_URL,
+) -> Path:
+    """Download train, test, and RUL files for a CMAPSS subset if missing."""
     raw_dir.mkdir(parents=True, exist_ok=True)
-    for filename in FD001_FILES:
+    for filename in subset_filenames(subset):
         dest = raw_dir / filename
         if dest.exists() and dest.stat().st_size > 0:
             continue
         urllib.request.urlretrieve(f"{base_url}/{filename}", dest)
     return raw_dir
+
+
+def download_cmapss_fd001(raw_dir: Path, base_url: str = CMAPSS_BASE_URL) -> Path:
+    """Download train_FD001.txt, test_FD001.txt, and RUL_FD001.txt if missing."""
+    return download_cmapss_subset(raw_dir, subset="FD001", base_url=base_url)
 
 
 def load_cmapss_split(file_path: Path) -> pd.DataFrame:

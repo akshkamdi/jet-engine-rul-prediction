@@ -3,7 +3,11 @@
 import pandas as pd
 
 from turbofan_rul.data import SENSOR_COLS
-from turbofan_rul.features import add_rolling_features, select_informative_sensors
+from turbofan_rul.features import (
+    RegimeNormalizer,
+    add_rolling_features,
+    select_informative_sensors,
+)
 
 
 def test_select_informative_sensors_drops_constant_columns(
@@ -43,3 +47,22 @@ def test_rolling_features_are_causal_per_engine(
         ].iloc[0]
     )
     assert val_orig == val_mod
+
+
+def test_regime_normalizer_centers_each_operating_cluster() -> None:
+    df = pd.DataFrame(
+        {
+            "op_setting_1": [0.0, 0.0, 20.0, 20.0],
+            "op_setting_2": [0.0, 0.0, 0.8, 0.8],
+            "op_setting_3": [100.0, 100.0, 60.0, 60.0],
+            "sensor_2": [10.0, 12.0, 100.0, 102.0],
+        }
+    )
+    norm = RegimeNormalizer(["sensor_2"], n_regimes=2, random_state=42).fit(df)
+    transformed = norm.transform(df)
+
+    # Within each regime, [10, 12] and [100, 102] normalize symmetrically to [-1, +1]
+    assert abs(float(transformed["sensor_2"].iloc[0]) + 1.0) < 1e-6
+    assert abs(float(transformed["sensor_2"].iloc[1]) - 1.0) < 1e-6
+    assert abs(float(transformed["sensor_2"].iloc[2]) + 1.0) < 1e-6
+    assert abs(float(transformed["sensor_2"].iloc[3]) - 1.0) < 1e-6

@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 from numpy.typing import NDArray
 
-from turbofan_rul.features import add_rolling_features
+from turbofan_rul.features import RegimeNormalizer, add_rolling_features
 from turbofan_rul.metrics import RulMetrics, evaluate_rul_predictions
 
 
@@ -25,10 +25,12 @@ def evaluate_on_test_set(
     feature_cols: list[str],
     rolling_windows: tuple[int, ...],
     rul_cap: int,
+    regime_normalizer: RegimeNormalizer | None = None,
 ) -> tuple[RulMetrics, NDArray[np.float64], NDArray[np.float64]]:
     """Predict RUL at the last observed cycle of each test engine."""
+    test_input = regime_normalizer.transform(test_df) if regime_normalizer is not None else test_df
     test_featured, _ = add_rolling_features(
-        test_df,
+        test_input,
         informative_sensors,
         windows=rolling_windows,
     )

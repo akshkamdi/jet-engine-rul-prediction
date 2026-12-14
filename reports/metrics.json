@@ -1,4 +1,6 @@
 {
+  "subset": "FD001",
+  "regimes": 1,
   "train_engines": 100,
   "train_cycles": 20631,
   "test_engines": 100,
@@ -23,93 +25,93 @@
   "cv_metrics": [
     {
       "model_name": "Ridge",
-      "rmse": 18.040981443481034,
-      "mae": 13.725063155084316,
-      "r2": 0.8125794221467637,
-      "nasa_score": 121966.8905409739
+      "rmse": 18.040981460391997,
+      "mae": 13.725063159138816,
+      "r2": 0.8125794217954011,
+      "nasa_score": 121966.88999863257
     },
     {
       "model_name": "RandomForest",
-      "rmse": 16.649605791035793,
-      "mae": 11.178203483748115,
-      "r2": 0.8403735469890607,
-      "nasa_score": 125160.6302053438
+      "rmse": 16.68326614004295,
+      "mae": 11.205708401685001,
+      "r2": 0.8397274640077543,
+      "nasa_score": 127134.56289315945
     },
     {
       "model_name": "LightGBM",
-      "rmse": 16.588597951694585,
-      "mae": 11.160531440592031,
-      "r2": 0.84154121704404,
-      "nasa_score": 130156.6984549331
+      "rmse": 16.409327955121555,
+      "mae": 11.064678098053813,
+      "r2": 0.8449475822352168,
+      "nasa_score": 123411.51380035047
     }
   ],
   "test_metrics": {
     "model_name": "LightGBM",
-    "rmse": 16.83751021903742,
-    "mae": 12.27033342369817,
-    "r2": 0.8234588156394039,
-    "nasa_score": 479.0457872876684
+    "rmse": 17.426529207833944,
+    "mae": 12.3280466129629,
+    "r2": 0.8108910478408153,
+    "nasa_score": 554.2466593202632
   },
   "top_features": [
     {
       "feature": "cycle",
-      "importance": 1018.0
+      "importance": 1009.0
     },
     {
       "feature": "sensor_14_roll_mean_15",
-      "importance": 450.0
+      "importance": 456.0
     },
     {
       "feature": "sensor_9_roll_mean_15",
-      "importance": 397.0
-    },
-    {
-      "feature": "sensor_6_roll_std_15",
-      "importance": 314.0
-    },
-    {
-      "feature": "sensor_14_roll_mean_5",
-      "importance": 245.0
-    },
-    {
-      "feature": "sensor_7_roll_std_15",
-      "importance": 234.0
+      "importance": 407.0
     },
     {
       "feature": "sensor_8_roll_mean_15",
+      "importance": 248.0
+    },
+    {
+      "feature": "sensor_7_roll_std_15",
+      "importance": 236.0
+    },
+    {
+      "feature": "sensor_9_roll_std_15",
       "importance": 226.0
     },
     {
       "feature": "sensor_13_roll_mean_15",
-      "importance": 224.0
-    },
-    {
-      "feature": "sensor_9_roll_std_15",
-      "importance": 206.0
+      "importance": 223.0
     },
     {
       "feature": "sensor_13_roll_std_15",
-      "importance": 206.0
-    },
-    {
-      "feature": "sensor_14_roll_std_15",
-      "importance": 200.0
-    },
-    {
-      "feature": "sensor_7_roll_mean_15",
-      "importance": 193.0
+      "importance": 215.0
     },
     {
       "feature": "sensor_17_roll_std_15",
-      "importance": 190.0
+      "importance": 212.0
     },
     {
-      "feature": "sensor_4_roll_mean_15",
-      "importance": 187.0
+      "feature": "sensor_9_roll_mean_5",
+      "importance": 211.0
+    },
+    {
+      "feature": "sensor_14_roll_mean_5",
+      "importance": 209.0
+    },
+    {
+      "feature": "sensor_7_roll_mean_15",
+      "importance": 208.0
+    },
+    {
+      "feature": "sensor_21_roll_mean_15",
+      "importance": 205.0
     },
     {
       "feature": "sensor_17_roll_mean_15",
-      "importance": 186.0
+      "importance": 196.0
+    },
+    {
+      "feature": "sensor_15_roll_mean_15",
+      "importance": 192.0
     }
   ]
 }
