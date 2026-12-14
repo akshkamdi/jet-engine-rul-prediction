@@ -1,0 +1,115 @@
+{
+  "train_engines": 100,
+  "train_cycles": 20631,
+  "test_engines": 100,
+  "informative_sensors": [
+    "sensor_2",
+    "sensor_3",
+    "sensor_4",
+    "sensor_6",
+    "sensor_7",
+    "sensor_8",
+    "sensor_9",
+    "sensor_11",
+    "sensor_12",
+    "sensor_13",
+    "sensor_14",
+    "sensor_15",
+    "sensor_17",
+    "sensor_20",
+    "sensor_21"
+  ],
+  "best_model": "LightGBM",
+  "cv_metrics": [
+    {
+      "model_name": "Ridge",
+      "rmse": 18.040981443481034,
+      "mae": 13.725063155084316,
+      "r2": 0.8125794221467637,
+      "nasa_score": 121966.8905409739
+    },
+    {
+      "model_name": "RandomForest",
+      "rmse": 16.649605791035793,
+      "mae": 11.178203483748115,
+      "r2": 0.8403735469890607,
+      "nasa_score": 125160.6302053438
+    },
+    {
+      "model_name": "LightGBM",
+      "rmse": 16.588597951694585,
+      "mae": 11.160531440592031,
+      "r2": 0.84154121704404,
+      "nasa_score": 130156.6984549331
+    }
+  ],
+  "test_metrics": {
+    "model_name": "LightGBM",
+    "rmse": 16.83751021903742,
+    "mae": 12.27033342369817,
+    "r2": 0.8234588156394039,
+    "nasa_score": 479.0457872876684
+  },
+  "top_features": [
+    {
+      "feature": "cycle",
+      "importance": 1018.0
+    },
+    {
+      "feature": "sensor_14_roll_mean_15",
+      "importance": 450.0
+    },
+    {
+      "feature": "sensor_9_roll_mean_15",
+      "importance": 397.0
+    },
+    {
+      "feature": "sensor_6_roll_std_15",
+      "importance": 314.0
+    },
+    {
+      "feature": "sensor_14_roll_mean_5",
+      "importance": 245.0
+    },
+    {
+      "feature": "sensor_7_roll_std_15",
+      "importance": 234.0
+    },
+    {
+      "feature": "sensor_8_roll_mean_15",
+      "importance": 226.0
+    },
+    {
+      "feature": "sensor_13_roll_mean_15",
+      "importance": 224.0
+    },
+    {
+      "feature": "sensor_9_roll_std_15",
+      "importance": 206.0
+    },
+    {
+      "feature": "sensor_13_roll_std_15",
+      "importance": 206.0
+    },
+    {
+      "feature": "sensor_14_roll_std_15",
+      "importance": 200.0
+    },
+    {
+      "feature": "sensor_7_roll_mean_15",
+      "importance": 193.0
+    },
+    {
+      "feature": "sensor_17_roll_std_15",
+      "importance": 190.0
+    },
+    {
+      "feature": "sensor_4_roll_mean_15",
+      "importance": 187.0
+    },
+    {
+      "feature": "sensor_17_roll_mean_15",
+      "importance": 186.0
+    }
+  ]
+}
